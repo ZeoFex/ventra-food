@@ -12,10 +12,12 @@ import {
   customerStatusSteps,
   ONLINE_ORDERS_EVENT,
   readOnlineOrderByRef,
+  mergeServerOrders,
   type OnlineOrder,
 } from "@/lib/online-orders";
 import { Check, Star } from "lucide-react";
 import Link from "next/link";
+import { fetchServerOrder } from "@/lib/server-sync";
 import { useCallback, useEffect, useState } from "react";
 import { gooeyToast } from "goey-toast";
 
@@ -37,13 +39,23 @@ export function OnlineOrderTrackPage({ orderRef }: { orderRef: string }) {
 
   useEffect(() => {
     const fn = () => refresh();
+    // Pull the latest status from the restaurant's database (if any).
+    let stopped = false;
+    const pull = async () => {
+      const o = await fetchServerOrder(restaurantSlug, orderRef);
+      if (!stopped && o) mergeServerOrders([o]);
+    };
+    void pull();
     window.addEventListener(ONLINE_ORDERS_EVENT, fn);
     const id = window.setInterval(refresh, 2000);
+    const pullId = window.setInterval(() => void pull(), 5000);
     return () => {
+      stopped = true;
       window.removeEventListener(ONLINE_ORDERS_EVENT, fn);
       window.clearInterval(id);
+      window.clearInterval(pullId);
     };
-  }, [refresh]);
+  }, [refresh, restaurantSlug, orderRef]);
 
   const submitOrderReview = () => {
     if (!order || order.status !== "completed") return;

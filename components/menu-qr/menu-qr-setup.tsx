@@ -1,5 +1,7 @@
 "use client";
 
+import { readActiveRestaurantSlug } from "@/lib/active-restaurant";
+
 import { QRCodeSVG } from "qrcode.react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, ExternalLink, QrCode } from "lucide-react";
@@ -28,6 +30,7 @@ export function MenuQrSetup() {
       const num = i + 1;
       const u = new URL("/menu", origin);
       u.searchParams.set("table", String(num));
+      u.searchParams.set("r", readActiveRestaurantSlug());
       if (qrTok) u.searchParams.set("qr_t", qrTok);
       return { tableNum: num, url: u.toString() };
     });

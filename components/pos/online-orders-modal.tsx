@@ -14,6 +14,7 @@ import {
   readPosOnlineQueue,
   removeFromPosQueue,
   updateOnlineOrderStatus,
+  mergeServerOrders,
   type OnlineOrder,
   type OnlineOrderStatus,
 } from "@/lib/online-orders";
@@ -28,6 +29,7 @@ import {
   X,
   XCircle,
 } from "lucide-react";
+import { fetchServerOrders } from "@/lib/server-sync";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { gooeyToast } from "goey-toast";
@@ -323,14 +325,24 @@ export function useOnlineOrdersPendingCount(): number {
   useEffect(() => {
     const tick = () =>
       setCount(readPosOnlineQueue(readActiveRestaurantSlug()).length);
+    // Pull orders placed on other devices from the database (if any).
+    let stopped = false;
+    const pull = async () => {
+      const orders = await fetchServerOrders(readActiveRestaurantSlug());
+      if (!stopped && orders) mergeServerOrders(orders);
+    };
     tick();
+    void pull();
     window.addEventListener(ONLINE_ORDERS_EVENT, tick);
     window.addEventListener(ACTIVE_RESTAURANT_EVENT, tick);
     const id = window.setInterval(tick, 1500);
+    const pullId = window.setInterval(() => void pull(), 5000);
     return () => {
+      stopped = true;
       window.removeEventListener(ONLINE_ORDERS_EVENT, tick);
       window.removeEventListener(ACTIVE_RESTAURANT_EVENT, tick);
       window.clearInterval(id);
+      window.clearInterval(pullId);
     };
   }, []);
 

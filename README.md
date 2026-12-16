@@ -81,6 +81,32 @@ components/
 lib/                    # Shared helpers (e.g. menu data, formatting)
 ```
 
+## Database (PostgreSQL + Drizzle)
+
+ventra-food uses the same database setup as VentraPOS (PostgreSQL with Drizzle ORM), so the two can merge later. The restaurants table is named and shaped like VentraPOS `businesses`.
+
+```bash
+cp .env.example .env.local   # set DATABASE_URL (and DIRECT_URL for migrations)
+npm run db:migrate           # create tables (server/db/migrations)
+npm run db:seed              # demo restaurants + starter menu (safe to re-run)
+```
+
+What lives in the database today:
+
+| Data | Where |
+|------|-------|
+| Restaurants | `businesses` |
+| Menu sections and dishes | `food_menu_categories`, `food_dishes` (`/api/menu`) |
+| Online storefront orders | `food_orders`, `food_order_lines` (`/api/orders`) |
+
+Browsers keep a local cache so screens stay fast; changes are pushed to the database and other devices pull them every few seconds. Order prices are taken from the database menu, not from the browser.
+
+Without `DATABASE_URL` the API answers `503 db_not_configured` and the app runs on local storage exactly as before.
+
+Still in the browser only (later steps): staff, shifts, finance ledger, promotions, reviews, customer accounts, kitchen tickets (Redis relay).
+
+> **Interim security:** staff-only API calls (editing the menu, reading the order inbox, changing order status) are checked against the venue token (`NEXT_PUBLIC_QR_ORDER_RELAY_TOKEN`). That token ships in the browser bundle, so it is not real protection; proper staff logins replace it in the next step.
+
 ## Deploying
 
 Deploy like any Next.js app (e.g. [Vercel](https://vercel.com) or a Node host running `next start`). Ensure the **public URL** used in production is the one encoded in QR codes at `/menu/qr` (the app uses `window.location.origin` on the client).
