@@ -5,6 +5,7 @@
 import { DEFAULT_RESTAURANT_SLUG } from "@/lib/restaurants";
 import { roundMoney } from "@/lib/pos-catalog";
 import type { CustomerAddress } from "@/lib/online-account";
+import { pushOrderStatus } from "@/lib/server-sync";
 
 export type OnlineFulfillment = "pickup" | "delivery";
 
@@ -72,8 +73,19 @@ export const ONLINE_STATUS_LABELS: Record<OnlineOrderStatus, string> = {
   cancelled: "Cancelled",
 };
 
+/** WEB-<time>-<random>. The random part keeps refs from being guessed. */
+export const ONLINE_ORDER_REF_PATTERN = /^WEB-[A-Z0-9]{6,12}-[A-Z0-9]{6,12}$/;
+
 export function newOnlineOrderRef(): string {
-  return `WEB-${Date.now().toString(36).toUpperCase()}`;
+  const time = Date.now().toString(36).toUpperCase();
+  let rand = "";
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+    const bytes = crypto.getRandomValues(new Uint8Array(8));
+    rand = Array.from(bytes, (b) => (b % 36).toString(36)).join("");
+  } else {
+    rand = Math.random().toString(36).slice(2, 10);
+  }
+  return `WEB-${time}-${rand.toUpperCase()}`;
 }
 
 function normalizeOrder(row: OnlineOrder): OnlineOrder {
@@ -156,7 +168,54 @@ export function updateOnlineOrderStatus(
   all[idx] = next;
   writeAllOrders(all);
   syncPosQueueFromOrder(next);
+  pushOrderStatus(next.restaurantSlug, ref, status);
   return next;
+}
+
+/**
+ * Merge orders from the server into this browser's cache (server wins),
+ * keep the POS queue in step, and notify listeners once.
+ */
+export function mergeServerOrders(incoming: OnlineOrder[]): void {
+  if (typeof window === "undefined" || incoming.length === 0) return;
+  const all = readAllOnlineOrders();
+  const byRef = new Map(all.map((o) => [o.ref, o]));
+  let changed = false;
+  for (const o of incoming) {
+    const cur = byRef.get(o.ref);
+    if (
+      !cur ||
+      cur.status !== o.status ||
+      cur.paymentStatus !== o.paymentStatus ||
+      cur.updatedAt !== o.updatedAt
+    ) {
+      byRef.set(o.ref, normalizeOrder(o));
+      changed = true;
+    }
+  }
+  if (!changed) return;
+  const merged = [...byRef.values()];
+  try {
+    localStorage.setItem(ONLINE_ORDERS_STORAGE_KEY, JSON.stringify(merged));
+  } catch {
+    /* quota */
+  }
+  const queue = parseOrders(localStorage.getItem(ONLINE_ORDERS_QUEUE_KEY));
+  const qByRef = new Map(queue.map((o) => [o.ref, o]));
+  for (const o of incoming) {
+    const terminal =
+      o.status === "completed" ||
+      o.status === "cancelled" ||
+      o.status === "pending_payment";
+    if (terminal) qByRef.delete(o.ref);
+    else qByRef.set(o.ref, normalizeOrder(o));
+  }
+  try {
+    localStorage.setItem(ONLINE_ORDERS_QUEUE_KEY, JSON.stringify([...qByRef.values()]));
+  } catch {
+    /* quota */
+  }
+  notifyOnlineOrdersUpdated();
 }
 
 /** Orders waiting for POS action for one restaurant. */
@@ -223,9 +282,9 @@ export type CreateOnlineOrderInput = {
 };
 
 export function createOnlineOrder(
-  input: CreateOnlineOrderInput,
+  input: CreateOnlineOrderInput & { ref?: string },
 ): OnlineOrder {
-  const ref = newOnlineOrderRef();
+  const ref = input.ref ?? newOnlineOrderRef();
   const now = new Date().toISOString();
   const status =
     input.status ??

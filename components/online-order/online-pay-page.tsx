@@ -11,11 +11,14 @@ import {
 import {
   createOnlineOrder,
   markOnlineOrderPaid,
+  newOnlineOrderRef,
+  upsertOnlineOrder,
   readCheckoutDraft,
   writeCheckoutDraft,
   type OnlineOrderLine,
 } from "@/lib/online-orders";
 import { roundMoney } from "@/lib/pos-catalog";
+import { submitOrderToServer } from "@/lib/server-sync";
 import { gooeyToast } from "goey-toast";
 import { Loader2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -72,11 +75,11 @@ export function OnlinePayPage() {
         setPaying(false);
       }
 
-      const order = createOnlineOrder({
+      const input = {
         restaurantSlug,
         fulfillment: draft.fulfillment,
         paymentMethod: draft.paymentMethod,
-        paymentStatus: paid ? "paid" : "cod",
+        paymentStatus: (paid ? "paid" : "cod") as "paid" | "cod",
         customerName: draft.customerName,
         customerPhone: draft.customerPhone,
         customerEmail: draft.customerEmail,
@@ -89,11 +92,30 @@ export function OnlinePayPage() {
         taxGhs,
         totalGhs,
         couponCode: draft.couponCode,
-        status: "placed",
-      });
+        status: "placed" as const,
+        ref: newOnlineOrderRef(),
+      };
 
-      if (paid) {
-        markOnlineOrderPaid(order.ref);
+      // Save to the restaurant's database when there is one; otherwise
+      // keep the order in this browser as before.
+      setPaying(true);
+      const result = await submitOrderToServer(input);
+      setPaying(false);
+
+      if (result.kind === "rejected") {
+        gooeyToast.error("Order not placed", { description: result.message });
+        return;
+      }
+
+      let order;
+      if (result.kind === "saved") {
+        order = result.order;
+        upsertOnlineOrder(order);
+      } else {
+        order = createOnlineOrder(input);
+        if (paid) {
+          markOnlineOrderPaid(order.ref);
+        }
       }
 
       if (draft.appliedPromotionId) {

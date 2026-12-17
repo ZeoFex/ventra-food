@@ -11,13 +11,38 @@ import {
 } from "@/lib/menu-categories";
 import { DEFAULT_SELLABLE_DISHES, type PosProduct } from "@/lib/pos-catalog";
 import {
+  ACTIVE_RESTAURANT_EVENT,
+  readActiveRestaurantSlug,
+} from "@/lib/active-restaurant";
+import { fetchServerMenu, saveServerMenu } from "@/lib/server-sync";
+import { usePathname } from "next/navigation";
+import {
   createContext,
   useCallback,
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
+
+/**
+ * Which restaurant's menu this page shows: the storefront slug in
+ * /order/{slug}, the `r` query on the QR table menu, or the POS's active
+ * restaurant everywhere else.
+ */
+function resolveMenuSlug(pathname: string): { slug: string; isStaff: boolean } {
+  const m = /^\/order\/([^/]+)/.exec(pathname);
+  if (m) return { slug: decodeURIComponent(m[1]).toLowerCase(), isStaff: false };
+  if (pathname === "/menu" || pathname.startsWith("/menu?")) {
+    const r =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("r")
+        : null;
+    return { slug: (r || readActiveRestaurantSlug()).toLowerCase(), isStaff: false };
+  }
+  return { slug: readActiveRestaurantSlug(), isStaff: true };
+}
 
 const DISH_STORAGE_KEY = "ventra_sellable_dishes_v1";
 
@@ -156,6 +181,69 @@ export function SellableMenuProvider({
     setProducts(stored ?? DEFAULT_SELLABLE_DISHES);
     setHydrated(true);
   }, []);
+
+  // --- Database sync (only when the server has a database) ---
+  const pathname = usePathname() ?? "/";
+  const [restaurantTick, setRestaurantTick] = useState(0);
+  /** Slug whose menu lives in the database; null = this browser only. */
+  const serverSlugRef = useRef<string | null>(null);
+  const isStaffRef = useRef(false);
+  const skipSaveRef = useRef(false);
+  const latestRef = useRef({ categories, dishes: products });
+  useEffect(() => {
+    latestRef.current = { categories, dishes: products };
+  }, [categories, products]);
+
+  useEffect(() => {
+    const fn = () => setRestaurantTick((n) => n + 1);
+    window.addEventListener(ACTIVE_RESTAURANT_EVENT, fn);
+    return () => window.removeEventListener(ACTIVE_RESTAURANT_EVENT, fn);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const { slug, isStaff } = resolveMenuSlug(pathname);
+    isStaffRef.current = isStaff;
+    if (serverSlugRef.current === slug) return;
+    let cancelled = false;
+    void (async () => {
+      const menu = await fetchServerMenu(slug);
+      if (cancelled) return;
+      if (!menu) {
+        serverSlugRef.current = null;
+        return;
+      }
+      serverSlugRef.current = slug;
+      if (menu.categories.length === 0) {
+        // Restaurant exists but has no menu yet: staff screens upload
+        // what this browser has (first move off local storage).
+        if (isStaff) {
+          void saveServerMenu(slug, latestRef.current);
+        }
+        return;
+      }
+      skipSaveRef.current = true;
+      setCategories(sortCategories(menu.categories));
+      setProducts(menu.dishes);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [hydrated, pathname, restaurantTick]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    if (skipSaveRef.current) {
+      skipSaveRef.current = false;
+      return;
+    }
+    const slug = serverSlugRef.current;
+    if (!slug || !isStaffRef.current) return;
+    const id = window.setTimeout(() => {
+      void saveServerMenu(slug, { categories, dishes: products });
+    }, 700);
+    return () => window.clearTimeout(id);
+  }, [categories, products, hydrated]);
 
   useEffect(() => {
     if (!hydrated || typeof window === "undefined") return;
