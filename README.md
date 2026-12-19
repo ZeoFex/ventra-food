@@ -81,6 +81,17 @@ components/
 lib/                    # Shared helpers (e.g. menu data, formatting)
 ```
 
+## Quick local demo (no setup)
+
+```bash
+npm install
+npm run demo          # app on http://localhost:3000 with a real database
+```
+
+`npm run demo` starts a small built-in Postgres (PGlite) that keeps its data in `.demo-db/`, creates the tables, adds the three demo restaurants and their starter menu, and runs the app against it. Nothing to install and no `.env.local` needed; it ignores any `DATABASE_URL` you have, so it never touches a real database. Stop it with Ctrl+C. Data stays between runs; `npm run demo:reset` deletes it so the next run starts fresh.
+
+Ports can be changed with `DEMO_PORT` (app, default 3000) and `DEMO_DB_PORT` (database, default 54329).
+
 ## Database (PostgreSQL + Drizzle)
 
 ventra-food uses the same database setup as VentraPOS (PostgreSQL with Drizzle ORM), so the two can merge later. The restaurants table is named and shaped like VentraPOS `businesses`.
