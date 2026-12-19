@@ -11,8 +11,11 @@ import * as schema from "./schema";
 
 function makeDb(url: string) {
   const isDev = process.env.NODE_ENV === "development";
+  // DATABASE_POOL_MAX lets `npm run demo` use one connection (its built-in
+  // database cannot serve several connections at the same moment).
+  const poolMax = Number(process.env.DATABASE_POOL_MAX) || (isDev ? 10 : 3);
   const client = postgres(url, {
-    max: isDev ? 10 : 3,
+    max: poolMax,
     idle_timeout: 20,
     connect_timeout: 10,
   });
