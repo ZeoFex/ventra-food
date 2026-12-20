@@ -12,7 +12,8 @@
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx scripts/db-seed.ts",
     "demo": "tsx scripts/demo.ts",
-    "demo:reset": "tsx scripts/demo.ts --reset"
+    "demo:reset": "tsx scripts/demo.ts --reset",
+    "test": "node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@upstash/redis": "^1.38.0",
