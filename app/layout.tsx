@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/providers";
+import { BrowserErrorReporter } from "@/components/monitoring/browser-error-reporter";
+import { ReportProblemButton } from "@/components/monitoring/report-problem-button";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -22,7 +24,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full font-sans">
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <BrowserErrorReporter />
+          <ReportProblemButton />
+        </Providers>
       </body>
     </html>
   );
