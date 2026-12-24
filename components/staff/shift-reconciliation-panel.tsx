@@ -118,7 +118,7 @@ export function ShiftReconciliationPanel({
               value={
                 r.varianceGhs != null
                   ? `${r.varianceGhs >= 0 ? "+" : "−"}${formatCedi(Math.abs(r.varianceGhs))}`
-                  : "—"
+                  : "Not counted yet"
               }
               bold
             />

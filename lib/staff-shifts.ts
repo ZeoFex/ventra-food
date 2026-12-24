@@ -126,7 +126,7 @@ export function reconcileShift(shift: StaffShift): ShiftReconciliation {
 
 export function formatShiftWhen(iso: string): string {
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "—";
+  if (Number.isNaN(d.getTime())) return "Unknown time";
   return d.toLocaleString(undefined, {
     dateStyle: "medium",
     timeStyle: "short",
@@ -139,7 +139,7 @@ export function formatShiftDuration(
 ): string {
   const start = new Date(startedAt).getTime();
   const end = endedAt ? new Date(endedAt).getTime() : Date.now();
-  if (Number.isNaN(start) || Number.isNaN(end) || end < start) return "—";
+  if (Number.isNaN(start) || Number.isNaN(end) || end < start) return "Unknown";
   const mins = Math.floor((end - start) / 60_000);
   const h = Math.floor(mins / 60);
   const m = mins % 60;

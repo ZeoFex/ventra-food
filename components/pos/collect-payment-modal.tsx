@@ -391,7 +391,7 @@ export function CollectPaymentModal({
               style={{ borderColor: BORDER }}
             >
               <span className="text-[32px] font-bold tabular-nums tracking-tight text-[#1a2233]">
-                {method === "due" ? "—" : rawInput || "0"}
+                {method === "due" ? "Pay later" : rawInput || "0"}
               </span>
             </div>
             {method === "due" && (

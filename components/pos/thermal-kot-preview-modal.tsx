@@ -40,7 +40,7 @@ export function ThermalKotPreviewModal({
   onClose,
   businessName = "RESTROBIT",
   orderNumber,
-  tableLabel = "Table —",
+  tableLabel = "No table",
   serviceType = "Dine-in",
   lines,
 }: ThermalKotPreviewModalProps) {

@@ -342,7 +342,7 @@ export function FinanceOverview() {
                         ) : row.category ? (
                           expenseCategoryLabel(row.category)
                         ) : (
-                          "—"
+                          "Not set"
                         )}
                         {row.staffName ? (
                           <p className="mt-0.5 text-[11px]">{row.staffName}</p>

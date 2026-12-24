@@ -57,7 +57,7 @@ export function ThermalBillPreviewModal({
   businessName = "RESTROBIT",
   tagline = "Kitchen · Bar · Grill",
   orderNumber,
-  tableLabel = "Table —",
+  tableLabel = "No table",
   lines,
   summary,
 }: ThermalBillPreviewModalProps) {

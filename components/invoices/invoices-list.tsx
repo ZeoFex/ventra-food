@@ -273,7 +273,7 @@ export function InvoicesList() {
                           {formatCedi(row.paid)}
                         </span>
                       ) : (
-                        <span className="text-[#9ca3af]">—</span>
+                        <span className="text-[#9ca3af]">Nothing paid</span>
                       )}
                       {showBalance && balance > 0.004 && (
                         <span className="mt-0.5 block text-[11px] text-rose-600">

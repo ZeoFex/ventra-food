@@ -114,7 +114,7 @@ export function MenuQrSetup() {
             </div>
             <p className="mt-2 text-xs text-[#6b7280]">
               Tables are numbered <strong>1</strong> through{" "}
-              <strong>{tableQrList.length || "—"}</strong> (max {MAX_TABLES}). Print one code per table stand.
+              <strong>{tableQrList.length}</strong> (max {MAX_TABLES}). Print one code per table stand.
             </p>
           </div>
         </div>

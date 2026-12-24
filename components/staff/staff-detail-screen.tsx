@@ -59,7 +59,7 @@ function ShiftCard({ shift }: { shift: StaffShift }) {
         <div className="min-w-0 flex-1">
           <p className="font-semibold text-[var(--foreground)]">
             {formatShiftWhen(shift.startedAt)}
-            {shift.endedAt ? ` → ${formatShiftWhen(shift.endedAt)}` : " → now"}
+            {shift.endedAt ? ` to ${formatShiftWhen(shift.endedAt)}` : " to now"}
           </p>
           <p className="mt-0.5 text-xs text-[#6b7280]">
             {formatShiftDuration(shift.startedAt, shift.endedAt)} · Total sales{" "}

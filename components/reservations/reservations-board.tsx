@@ -275,7 +275,7 @@ export function ReservationsBoard() {
                     </span>
                   </td>
                   <td className="px-4 py-3.5 text-[#374151] sm:px-5">
-                    {row.table ?? "—"}
+                    {row.table ?? "No table"}
                   </td>
                   <td className="px-4 py-3.5 sm:px-5">
                     {row.phone ? (
@@ -284,7 +284,7 @@ export function ReservationsBoard() {
                         {row.phone}
                       </span>
                     ) : (
-                      "—"
+                      "No phone"
                     )}
                   </td>
                   <td className="px-4 py-3.5 sm:px-5">
