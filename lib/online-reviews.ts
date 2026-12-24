@@ -18,7 +18,7 @@ const SEED: ProductReview[] = [
     productId: "pos-jollof",
     authorName: "Kofi M.",
     rating: 5,
-    body: "Best jollof in Accra — smoky and generous portion.",
+    body: "Best jollof in Accra. Smoky, and a big portion.",
     createdAt: "2026-04-12T10:00:00.000Z",
     verified: true,
   },

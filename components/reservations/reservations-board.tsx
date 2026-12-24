@@ -32,7 +32,7 @@ const SAMPLE: ReservationRow[] = [
     table: "T05",
     phone: "024 411 2299",
     status: "confirmed",
-    notes: "Birthday — cake on arrival",
+    notes: "Birthday, bring cake out when they arrive",
   },
   {
     id: "RSV-1041",
@@ -323,7 +323,7 @@ export function ReservationsBoard() {
       </div>
 
       <p className="text-center text-xs text-[#9ca3af]">
-        Sample data for UI only — connect your booking API when ready.
+        These are sample bookings. Real bookings are not saved yet.
       </p>
     </div>
   );

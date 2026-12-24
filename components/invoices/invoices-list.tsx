@@ -310,7 +310,7 @@ export function InvoicesList() {
       </div>
 
       <p className="text-center text-xs text-[#9ca3af]">
-        Demo billing register — connect accounting or your ventrapos API when
+        These are sample invoices. Real invoices are not saved yet.
         ready.
       </p>
     </div>

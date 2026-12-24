@@ -39,7 +39,7 @@ export function StorefrontSettings() {
       gooeyToast.success("Customer order link copied");
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      gooeyToast.error("Could not copy — select the link and copy manually");
+      gooeyToast.error("Could not copy. Select the link and copy it yourself.");
     }
   }, [fullUrl]);
 
@@ -50,8 +50,8 @@ export function StorefrontSettings() {
           Customer order link
         </h2>
         <p className="mt-1 text-sm text-[var(--pos-muted)]">
-          Share this URL with diners (WhatsApp, Instagram, QR, website). They
-          order on their phone — you see incoming orders under{" "}
+          Share this link with customers on WhatsApp, Instagram, a QR code or your
+          website. They order on their phone and the orders show up under{" "}
           <strong>Online orders</strong> on the POS.
         </p>
 
@@ -105,9 +105,9 @@ export function StorefrontSettings() {
 
       <section className="rounded-xl border border-dashed border-[var(--pos-border)] bg-[#fafafa] p-4 text-sm text-[var(--pos-muted)]">
         <p>
-          <strong className="text-[#374151]">{restaurant.name}</strong> — orders
-          from <code className="text-xs">{orderPath}</code> only appear on this
-          POS when that slug is selected above.
+          Orders from <code className="text-xs">{orderPath}</code> only show on this
+          POS while <strong className="text-[#374151]">{restaurant.name}</strong> is
+          selected above.
         </p>
       </section>
     </div>

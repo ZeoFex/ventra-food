@@ -95,7 +95,7 @@ export function DashboardHome() {
           Overview
         </h1>
         <p className="mt-1 text-sm text-[var(--pos-muted)]">
-          Saturday snapshot · live from this location
+          Sample figures for now
         </p>
       </div>
 
@@ -193,7 +193,7 @@ export function DashboardHome() {
             ))}
           </ul>
           <p className="mt-4 text-xs text-[#9ca3af]">
-            Syncs when staff use KOT &amp; Print from POS.
+            Tickets show here when staff use KOT &amp; Print on the POS.
           </p>
         </div>
       </div>

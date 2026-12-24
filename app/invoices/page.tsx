@@ -4,7 +4,7 @@ import { InvoicesList } from "@/components/invoices/invoices-list";
 import { AppSidebar } from "@/components/pos/app-sidebar";
 
 export const metadata: Metadata = {
-  title: "Invoices — Ventra Food",
+  title: "Invoices · Ventra Food",
   description: "Invoices and accounts receivable",
 };
 

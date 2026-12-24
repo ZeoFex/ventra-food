@@ -99,7 +99,7 @@ export function OnlineOrderTrackPage({ orderRef }: { orderRef: string }) {
           {order.status === "cancelled"
             ? "Order cancelled"
             : order.status === "completed"
-              ? "Order complete — thank you!"
+              ? "Order complete. Thank you!"
               : "We’re on it"}
         </p>
         <p className="mt-1 text-xs opacity-90">

@@ -3,8 +3,8 @@ import { AppSidebar } from "@/components/pos/app-sidebar";
 import { StorefrontSettings } from "@/components/settings/storefront-settings";
 
 export const metadata: Metadata = {
-  title: "Settings — Ventra Food",
-  description: "Location, customer order URL, and POS preferences",
+  title: "Settings · Ventra Food",
+  description: "Location, customer order link and POS settings",
 };
 
 export default function SettingsPage() {

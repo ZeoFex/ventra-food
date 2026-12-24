@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Find a restaurant · Ventra Food",
   description:
-    "Customers order from their restaurant’s own link — not from the staff POS.",
+    "Each restaurant has its own order link for customers.",
 };
 
 /**
@@ -21,12 +21,12 @@ export default function OrderIndexPage() {
         Order from your restaurant’s link
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-[#6b7280]">
-        Each restaurant has its own URL (for example{" "}
+        Each restaurant has its own web address (for example{" "}
         <code className="rounded bg-white px-1.5 py-0.5 text-xs text-[#374151]">
           /order/your-restaurant
         </code>
-        ). Ask the venue for their link — you don’t order from the staff POS
-        screen.
+        ). Ask the restaurant for their link. Orders are not placed from the
+        staff POS screen.
       </p>
 
       <p className="mt-8 text-xs font-bold uppercase tracking-wide text-[#9ca3af]">
@@ -44,7 +44,7 @@ export default function OrderIndexPage() {
                 <p className="text-xs text-[#6b7280]">{r.tagline}</p>
               </div>
               <span className="text-xs font-semibold text-[var(--pos-primary)]">
-                Order →
+                Order
               </span>
             </Link>
           </li>

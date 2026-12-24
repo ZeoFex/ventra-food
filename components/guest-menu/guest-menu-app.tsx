@@ -172,7 +172,7 @@ export function GuestMenuApp() {
                 </p>
               ) : (
                 <p className="mt-1 text-xs text-[#6b7280]">
-                  Order here — staff will confirm
+                  Order here and staff will confirm it
                 </p>
               )}
             </div>
@@ -228,8 +228,8 @@ export function GuestMenuApp() {
           <div className="rounded-xl border border-emerald-200/80 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 shadow-sm">
             <p className="font-bold">Order sent · {orderDone}</p>
             <p className="mt-1 text-xs text-emerald-800/90">
-              Show this code to your server. Kitchen will start after POS accepts
-              the check.
+              Show this code to your server. The kitchen starts cooking once staff
+              accept the order.
             </p>
           </div>
         </div>

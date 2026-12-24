@@ -4,7 +4,7 @@ import { PaymentsActivity } from "@/components/payments/payments-activity";
 import { AppSidebar } from "@/components/pos/app-sidebar";
 
 export const metadata: Metadata = {
-  title: "Payments — Ventra Food",
+  title: "Payments · Ventra Food",
   description: "Payment ledger and settlement overview",
 };
 

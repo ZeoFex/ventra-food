@@ -4,8 +4,8 @@ import { KitchenConfigHome } from "@/components/kitchen-config/kitchen-config-ho
 import { AppSidebar } from "@/components/pos/app-sidebar";
 
 export const metadata: Metadata = {
-  title: "KLD config — Ventra Food",
-  description: "Kitchen line display — SMS and staff dashboard",
+  title: "KLD config · Ventra Food",
+  description: "Kitchen line display: SMS alerts and the kitchen board",
 };
 
 export default function KitchenConfigPage() {

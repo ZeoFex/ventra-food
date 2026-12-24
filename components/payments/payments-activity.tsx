@@ -275,8 +275,7 @@ export function PaymentsActivity() {
       ) : null}
 
       <p className="text-center text-xs text-[#9ca3af]">
-        Same data as Finances — settled POS sales only. API sync when you wire the
-        backend.
+        This uses the same figures as Finances and only counts paid POS sales.
       </p>
     </div>
   );

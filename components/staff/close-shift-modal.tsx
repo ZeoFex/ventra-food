@@ -221,8 +221,8 @@ export function CloseShiftModal({
 
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
           <p className="text-xs text-[#6b7280]">
-            Sales by payment type are prefilled from POS checkouts this shift.
-            Adjust if needed, then count physical cash in the drawer.
+            Sales for each payment type come from this shift&apos;s POS checkouts.
+            Change them if needed, then count the cash in the drawer.
           </p>
 
           {posTotals && posSaleCount > 0 ? (
@@ -254,9 +254,9 @@ export function CloseShiftModal({
             <div className="flex gap-2 rounded-lg border border-amber-200/80 bg-amber-50 px-3 py-2.5 text-xs text-amber-950">
               <Info className="h-4 w-4 shrink-0 text-amber-800" strokeWidth={2} />
               <p>
-                No POS sales recorded for this shift yet. Totals default to 0 —
-                complete <strong className="font-semibold">Bill &amp; Payment</strong>{" "}
-                on orders to auto-fill next time.
+                No POS sales on this shift yet, so the totals start at 0. Sales
+                finished with <strong className="font-semibold">Bill &amp; Payment</strong>{" "}
+                fill these in for you.
               </p>
             </div>
           ) : null}
@@ -289,7 +289,7 @@ export function CloseShiftModal({
             label="Counted cash in drawer (GHS)"
             value={counted}
             onChange={setCounted}
-            hint="Physical count at shift end — required"
+            hint="Count the cash at the end of the shift (required)"
           />
 
           <label className="block">
@@ -301,7 +301,7 @@ export function CloseShiftModal({
               onChange={(e) => setNotes(e.target.value)}
               rows={2}
               className="mt-1.5 w-full resize-none rounded-lg border border-[var(--pos-border)] px-3 py-2 text-sm outline-none focus:border-[var(--pos-primary)] focus:ring-2 focus:ring-[var(--pos-primary)]/20"
-              placeholder="Explain any over/short…"
+              placeholder="Say why the cash is over or short…"
             />
           </label>
 

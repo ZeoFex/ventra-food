@@ -4,7 +4,7 @@ import { CustomersDirectory } from "@/components/customers/customers-directory";
 import { AppSidebar } from "@/components/pos/app-sidebar";
 
 export const metadata: Metadata = {
-  title: "Customers — Ventra Food",
+  title: "Customers · Ventra Food",
   description: "Customer profiles and loyalty overview",
 };
 

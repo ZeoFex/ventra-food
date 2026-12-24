@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export function MenusHeader({
   title = "Menu · dishes on sale",
-  description = "Manage what staff sell on the POS and what guests see on the QR menu.",
+  description = "Choose what staff sell on the POS and what guests see on the QR menu.",
   onCreateClick,
 }: {
   title?: string;

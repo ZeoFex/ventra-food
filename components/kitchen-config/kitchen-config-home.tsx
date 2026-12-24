@@ -133,8 +133,8 @@ export function KitchenConfigHome() {
             <h2 className="text-sm font-semibold">SMS on new KOT</h2>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-[var(--pos-muted)]">
-            When POS prints or sends a KOT, we can text linked kitchen numbers
-            with order summary (uses your SMS provider in production).
+            When the POS prints or sends a kitchen ticket, the kitchen numbers
+            below get a text with the order.
           </p>
           <label className="mt-4 flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-[var(--pos-border)] bg-[#fafafa] px-3 py-2.5">
             <span className="text-sm font-medium text-[#374151]">Enable</span>
@@ -167,8 +167,8 @@ export function KitchenConfigHome() {
             <h2 className="text-sm font-semibold">Kitchen dashboard</h2>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-[var(--pos-muted)]">
-            Staff sign in on this URL for a live ticket list (phones, tablets,
-            or wall display).
+            Kitchen staff sign in at this link to see tickets as they come in, on
+            a phone, a tablet or a screen on the wall.
           </p>
           <div className="mt-4 space-y-2">
             <CopyField label="Staff login URL" value={loginUrl} />
@@ -191,7 +191,8 @@ export function KitchenConfigHome() {
 Open kitchen: {link}`}
           </pre>
           <p className="mt-2 text-[11px] text-[#9ca3af]">
-            Wire template + provider (Hubtel, mNotify, Twilio, etc.) in backend.
+            Text messages are not sent yet. An SMS provider such as Hubtel or
+            mNotify still has to be connected.
           </p>
         </div>
       </div>
@@ -201,7 +202,7 @@ Open kitchen: {link}`}
           Provider credentials
         </h2>
         <p className="mt-1 text-xs text-[var(--pos-muted)]">
-          Stored encrypted server-side in production — never in the browser.
+          These will be kept on the server, never in the browser.
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <div>
@@ -246,8 +247,8 @@ Open kitchen: {link}`}
           </div>
         </div>
         <p className="mt-1 text-xs text-[var(--pos-muted)]">
-          Toggle which prep areas receive an SMS copy when a ticket hits their
-          course group.
+          Choose which kitchen stations get a text when a ticket for them comes
+          in.
         </p>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {STATIONS.map((s) => (
@@ -283,7 +284,8 @@ Open kitchen: {link}`}
                 Kitchen staff accounts
               </h2>
               <p className="text-xs text-[var(--pos-muted)]">
-                Phone is used for SMS alerts; PIN set on first login in production.
+                We text alerts to this phone. Staff set their PIN the first time
+                they sign in.
               </p>
             </div>
           </div>
@@ -373,14 +375,13 @@ Open kitchen: {link}`}
           </table>
         </div>
         <p className="border-t border-[var(--pos-border)] px-4 py-3 text-center text-[11px] text-[#9ca3af] sm:px-5">
-          Demo UI — persist staff and secrets via your Ventra Food API.
+          This page is a preview. Changes here are not saved yet.
         </p>
       </div>
 
       <p className="text-xs text-[var(--pos-muted)]">
-        Typical flow: POS fires a KOT → your API creates a ticket → SMS goes
-        to selected numbers and the same ticket appears in real time on the
-        kitchen board (WebSocket or similar).
+        When the POS sends a kitchen ticket, the ticket appears on the kitchen
+        board and the numbers you picked get a text.
       </p>
     </div>
   );

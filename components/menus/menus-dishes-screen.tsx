@@ -10,7 +10,7 @@ export function MenusDishesScreen() {
   return (
     <MenusShell
       title="Dishes"
-      description="Add and edit sellable items, set prices, and control what appears on the POS and guest menu."
+      description="Add and edit dishes, set prices, and choose what shows on the POS and the guest menu."
       showCreate
       onCreateClick={() => setCreateOpen(true)}
     >

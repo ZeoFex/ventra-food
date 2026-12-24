@@ -220,7 +220,7 @@ export function defaultStaffShifts(): StaffShift[] {
       cashPayOutsGhs: 50,
       cashPayInsGhs: 0,
       closingCountedCashGhs: 990.5,
-      notes: "Balanced close — lunch rush.",
+      notes: "Balanced after the lunch rush.",
     },
     {
       id: "shift-seed-2",
@@ -236,7 +236,7 @@ export function defaultStaffShifts(): StaffShift[] {
       cashPayOutsGhs: 12,
       cashPayInsGhs: 0,
       closingCountedCashGhs: 645,
-      notes: "Short ₵5 — documented with supervisor.",
+      notes: "Short ₵5. Supervisor told.",
     },
   ];
 }

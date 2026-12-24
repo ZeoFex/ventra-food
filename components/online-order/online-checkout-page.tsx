@@ -218,7 +218,7 @@ export function OnlineCheckoutPage() {
               href={`${basePath}/account`}
               className="mt-2 inline-block text-xs font-semibold text-[var(--pos-primary)]"
             >
-              Manage addresses →
+              Manage addresses
             </a>
             {!deliveryOk ? (
               <p className="mt-2 text-xs text-red-600">

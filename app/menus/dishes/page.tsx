@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { MenusDishesScreen } from "@/components/menus/menus-dishes-screen";
 
 export const metadata: Metadata = {
-  title: "Dishes — Ventra Food",
-  description: "Manage sellable dishes for POS and guest QR menu.",
+  title: "Dishes · Ventra Food",
+  description: "Dishes you sell on the POS and the table QR menu.",
 };
 
 export default function MenusDishesPage() {

@@ -9,7 +9,7 @@ export function DashboardHeader() {
             RestroBit <span className="px-1">•</span> Dashboard
           </p>
           <h1 className="mt-1 text-xl font-semibold tracking-tight text-[var(--foreground)]">
-            Good evening, Nahid
+            Welcome back
           </h1>
         </div>
 

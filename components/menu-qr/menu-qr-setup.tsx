@@ -55,8 +55,7 @@ export function MenuQrSetup() {
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-[var(--pos-muted)]">
             Set how many tables you have. Each table gets its own QR code linking to{" "}
-            <code className="rounded bg-[#f4f4f5] px-1 text-xs">/menu?table=N</code>.
-            When guests order, staff see which table it came from.
+            <code className="rounded bg-[#f4f4f5] px-1 text-xs">/menu?table=N</code>. When a guest orders, staff can see which table it came from.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -110,7 +109,7 @@ export function MenuQrSetup() {
                 className="w-24 rounded-lg border border-[var(--pos-border)] bg-white px-3 py-2.5 text-sm font-semibold tabular-nums outline-none focus:border-[var(--pos-primary)] focus:ring-2 focus:ring-[var(--pos-primary)]/25"
               />
               <span className="text-sm text-[#6b7280]">
-                → {tableQrList.length} QR{tableQrList.length === 1 ? "" : "s"}
+                {tableQrList.length} QR {tableQrList.length === 1 ? "code" : "codes"}
               </span>
             </div>
             <p className="mt-2 text-xs text-[#6b7280]">
@@ -168,30 +167,23 @@ export function MenuQrSetup() {
         <div className="rounded-xl border border-amber-200/80 bg-amber-50/80 px-4 py-3 text-sm text-amber-950">
           <p className="font-semibold">
             {process.env.NEXT_PUBLIC_QR_ORDER_RELAY_TOKEN?.trim()
-              ? "POS sync · Redis relay"
-              : "POS handoff (same browser only)"}
+              ? "Orders reach the POS on any device"
+              : "Orders only reach a POS in the same browser"}
           </p>
           <p className="mt-1 text-xs text-amber-900/90">
             {process.env.NEXT_PUBLIC_QR_ORDER_RELAY_TOKEN?.trim() ? (
               <>
-                Guest links include <code className="rounded bg-amber-100/90 px-1 font-mono text-[10px]">qr_t</code>.
-                Orders POST to your deployment and staff POS polls Redis (same{" "}
-                <code className="rounded bg-amber-100/90 px-1 font-mono text-[10px]">
-                  KV_REST_*
-                </code>{" "}
-                env as Vercel KV / Upstash). Also still writes{" "}
-                <strong>localStorage</strong> on the guest device for instant confirmation UI.
+                Each table link carries a code (<code className="rounded bg-amber-100/90 px-1 font-mono text-[10px]">qr_t</code>)
+                so guest orders go to the server and every POS screen picks them up.
               </>
             ) : (
               <>
-                Without{" "}
+                Guest orders are kept in the browser, so this works for two tabs on one
+                computer but not for real phones. To fix it, set{" "}
                 <code className="rounded bg-amber-100/90 px-1 font-mono text-[10px]">
                   NEXT_PUBLIC_QR_ORDER_RELAY_TOKEN
                 </code>{" "}
-                + Redis env vars, orders stay in{" "}
-                <strong>localStorage</strong> only — fine for two tabs on one PC, not for phones.
-                Redownload QR codes after enabling relay so URLs pick up{" "}
-                <code className="rounded bg-amber-100/90 px-1 font-mono text-[10px]">qr_t</code>.
+                and the Redis settings, then download the QR codes again.
               </>
             )}
           </p>
