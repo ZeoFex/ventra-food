@@ -464,7 +464,7 @@ export type PaymentRowView = {
 export function saleEntryToPaymentRow(entry: FinanceLedgerEntry): PaymentRowView {
   const d = new Date(entry.createdAt);
   const time = Number.isNaN(d.getTime())
-    ? "—"
+    ? "Unknown"
     : d.toLocaleTimeString(undefined, {
         hour: "2-digit",
         minute: "2-digit",
@@ -473,8 +473,8 @@ export function saleEntryToPaymentRow(entry: FinanceLedgerEntry): PaymentRowView
   return {
     id: `TXN-${shortId}`,
     time,
-    orderRef: entry.orderRef ?? "—",
-    tableOrChannel: entry.channel ?? "—",
+    orderRef: entry.orderRef ?? "No order number",
+    tableOrChannel: entry.channel ?? "Not recorded",
     method: entry.method ?? "cash",
     amount: entry.amountGhs,
     status: "settled",
@@ -484,7 +484,7 @@ export function saleEntryToPaymentRow(entry: FinanceLedgerEntry): PaymentRowView
 
 export function formatLedgerWhen(iso: string): string {
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "—";
+  if (Number.isNaN(d.getTime())) return "Unknown time";
   return d.toLocaleString(undefined, {
     month: "short",
     day: "numeric",

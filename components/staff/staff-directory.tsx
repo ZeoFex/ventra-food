@@ -244,8 +244,8 @@ export function StaffDirectory({
         </div>
 
         <p className="text-xs text-[#9ca3af]">
-          Default roles: {roles.map((r) => r.label).join(" · ")}. Custom roles
-          can be added when you connect auth.
+          Default roles: {roles.map((r) => r.label).join(" · ")}. You can&apos;t add
+          your own roles yet.
         </p>
       </div>
 

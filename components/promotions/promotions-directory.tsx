@@ -256,7 +256,7 @@ export function PromotionsDirectory({
         <p className="text-xs text-[#9ca3af]">
           Demo codes: <strong className="font-mono text-[#6b7280]">WELCOME10</strong>,{" "}
           <strong className="font-mono text-[#6b7280]">SAVE5</strong>,{" "}
-          <strong className="font-mono text-[#6b7280]">LUNCH15</strong> — apply on the POS cart.
+          <strong className="font-mono text-[#6b7280]">LUNCH15</strong>. Enter them in the POS cart.
         </p>
       </div>
 

@@ -13,8 +13,7 @@ export function KitchenConfigHeader() {
             KLD config
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-[var(--pos-muted)]">
-            Route fired KOTs to the kitchen by SMS and to the live dashboard
-            staff open on phones, tablets, or a pass-through screen.
+            Send kitchen tickets to the kitchen by text and to the kitchen board on a phone, tablet or screen.
           </p>
         </div>
         <Link

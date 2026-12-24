@@ -10,7 +10,7 @@ export type OnlineDishMeta = {
 
 const DEFAULT_META: OnlineDishMeta = {
   description:
-    "Prepared fresh to order in our kitchen. Ingredients may vary slightly by season.",
+    "Made fresh when you order. Ingredients can change a little with the season.",
   prepMinutes: 20,
   tags: ["Chef's pick"],
 };
@@ -18,7 +18,7 @@ const DEFAULT_META: OnlineDishMeta = {
 export const ONLINE_DISH_META: Record<string, OnlineDishMeta> = {
   "pos-jollof": {
     description:
-      "Smoky party jollof with grilled chicken, shito, and salad. A RestroBit favourite.",
+      "Smoky party jollof with grilled chicken, shito and salad.",
     prepMinutes: 25,
     calories: 680,
     tags: ["Popular", "Gluten-free option"],
@@ -26,21 +26,21 @@ export const ONLINE_DISH_META: Record<string, OnlineDishMeta> = {
   },
   "pos-shrimp-salad": {
     description:
-      "Wild shrimp, Thai basil, citrus dressing, and mixed greens. Light and bright.",
+      "Wild shrimp, Thai basil, citrus dressing and mixed greens.",
     prepMinutes: 15,
     calories: 320,
     tags: ["Healthy"],
     spicyLevel: 1,
   },
   "pos-onion-rings": {
-    description: "Beer-battered rings with house ranch. Perfect sharing starter.",
+    description: "Beer-battered onion rings with house ranch. Good for sharing.",
     prepMinutes: 12,
     calories: 410,
     tags: ["Starter"],
   },
   "pos-burger": {
     description:
-      "Char-grilled beef patty, cheddar, pickles, and brioche bun. Served with fries.",
+      "Char-grilled beef patty, cheddar and pickles in a brioche bun. Served with fries.",
     prepMinutes: 18,
     calories: 890,
     tags: ["Popular"],
@@ -59,7 +59,7 @@ export const ONLINE_DISH_META: Record<string, OnlineDishMeta> = {
     spicyLevel: 2,
   },
   "pos-pizza": {
-    description: "Stone-baked margherita — tomato, mozzarella, basil.",
+    description: "Stone-baked margherita with tomato, mozzarella and basil.",
     prepMinutes: 20,
     calories: 810,
     tags: ["Vegetarian"],
@@ -71,7 +71,7 @@ export const ONLINE_DISH_META: Record<string, OnlineDishMeta> = {
     tags: ["Starter"],
   },
   "pos-drink": {
-    description: "House iced tea or seasonal soft drink — ask staff for today's brew.",
+    description: "House iced tea or a soft drink. Ask staff what is on today.",
     prepMinutes: 3,
     calories: 90,
     tags: ["Beverage"],

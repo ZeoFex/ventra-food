@@ -14,8 +14,7 @@ export function StaffHeader({ onAddClick }: { onAddClick: () => void }) {
             Staff
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-[var(--pos-muted)]">
-            Roster for POS, kitchen, and floor. Saved in this browser until you
-            connect your HR or auth API.
+            Everyone who works the POS, kitchen and floor. For now the list is saved in this browser only.
           </p>
         </div>
 

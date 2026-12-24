@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Ventra Food — Point of Sale",
+  title: "Ventra Food · Point of Sale",
   description: "Restaurant point of sale dashboard",
 };
 

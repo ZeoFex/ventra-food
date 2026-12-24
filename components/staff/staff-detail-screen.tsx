@@ -59,7 +59,7 @@ function ShiftCard({ shift }: { shift: StaffShift }) {
         <div className="min-w-0 flex-1">
           <p className="font-semibold text-[var(--foreground)]">
             {formatShiftWhen(shift.startedAt)}
-            {shift.endedAt ? ` → ${formatShiftWhen(shift.endedAt)}` : " → now"}
+            {shift.endedAt ? ` to ${formatShiftWhen(shift.endedAt)}` : " to now"}
           </p>
           <p className="mt-0.5 text-xs text-[#6b7280]">
             {formatShiftDuration(shift.startedAt, shift.endedAt)} · Total sales{" "}
@@ -212,14 +212,12 @@ export function StaffDetailScreen({ staffId }: { staffId: string }) {
                 Shift history
               </h2>
               <p className="mt-1 text-xs text-[#6b7280]">
-                Tap a shift to see the full cash reconciliation (opening float,
-                sales, expected vs counted).
+                Tap a shift to see its cash check: opening float, sales, and expected against counted cash.
               </p>
               <div className="mt-4 space-y-3">
                 {shifts.length === 0 ? (
                   <p className="rounded-xl border border-dashed border-[var(--pos-border)] bg-white px-4 py-10 text-center text-sm text-[#6b7280]">
-                    No shifts yet. Start a shift to record opening cash and close
-                    with a drawer count.
+                    No shifts yet. Start a shift to record the opening cash, and count the drawer when you close it.
                   </p>
                 ) : (
                   shifts.map((s) => <ShiftCard key={s.id} shift={s} />)

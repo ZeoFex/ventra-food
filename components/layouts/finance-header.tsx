@@ -15,8 +15,7 @@ export function FinanceHeader({ onExpenseClick }: { onExpenseClick: () => void }
             Finances
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-[var(--pos-muted)]">
-            Revenue from POS sales, expenses, and net position. Settled orders
-            post here automatically.
+            Sales from the POS, expenses and what is left. Paid orders are added here automatically.
           </p>
         </div>
 

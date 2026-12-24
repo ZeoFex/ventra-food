@@ -187,13 +187,13 @@ export function OnlinePayPage() {
           {draft.paymentMethod === "momo"
             ? "Mobile money"
             : "Card"}{" "}
-          · demo gateway
+          · test mode
         </p>
         <p className="mt-2 text-3xl font-bold tabular-nums text-[var(--pos-primary)]">
           {formatCedi(totalGhs)}
         </p>
         <p className="mt-2 text-xs text-[#9ca3af]">
-          Simulated payment — no real charge in development.
+          Test payment. No money is taken.
         </p>
       </div>
 

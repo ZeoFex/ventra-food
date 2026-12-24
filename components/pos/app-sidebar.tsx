@@ -211,7 +211,7 @@ export function AppSidebar() {
           icon={Table2}
           label="Table"
           navDisabled
-          placeholderHint="Tables — disabled for now"
+          placeholderHint="Tables (not available yet)"
         />
         <NavItem icon={CalendarDays} label="Reservations" href="/reservations" />
 

@@ -118,7 +118,7 @@ export function ShiftReconciliationPanel({
               value={
                 r.varianceGhs != null
                   ? `${r.varianceGhs >= 0 ? "+" : "−"}${formatCedi(Math.abs(r.varianceGhs))}`
-                  : "—"
+                  : "Not counted yet"
               }
               bold
             />
@@ -150,9 +150,7 @@ export function ShiftReconciliationPanel({
             />
           </div>
           <p className="mt-3 text-[11px] leading-relaxed text-[#6b7280]">
-            Card, MoMo, and credit do not sit in the cash drawer. Only opening
-            float, cash sales, pay-ins, and pay-outs affect the expected cash
-            count.
+            Card, MoMo and credit sales are not in the cash drawer. The expected cash only counts the opening float, cash sales, and cash paid in or out.
           </p>
         </>
       ) : null}

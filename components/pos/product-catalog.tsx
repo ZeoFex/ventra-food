@@ -177,11 +177,11 @@ export function ProductCatalog({
       <div className="min-h-0 flex-1 overflow-y-auto p-3">
         {filtered.length === 0 ? (
           <p className="py-16 text-center text-sm text-[#6b7280]">
-            No dishes on the POS. Add items under{" "}
+            No dishes on the POS. Add them on the{" "}
             <span className="font-semibold text-[var(--foreground)]">
-              Menus → Dishes
+              Dishes
             </span>{" "}
-            or enable “Show on POS”.
+            page under Menus, or turn on “Show on POS”.
           </p>
         ) : (
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">

@@ -14,8 +14,7 @@ export function PromotionsHeader({ onAddClick }: { onAddClick: () => void }) {
             Discounts &amp; coupons
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-[var(--pos-muted)]">
-            Create coupon codes and discount rules. Staff apply them at checkout
-            on the POS cart.
+            Make coupon codes and discounts. Staff enter them in the POS cart at checkout.
           </p>
         </div>
 

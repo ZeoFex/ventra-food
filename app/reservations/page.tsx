@@ -4,7 +4,7 @@ import { ReservationsBoard } from "@/components/reservations/reservations-board"
 import { AppSidebar } from "@/components/pos/app-sidebar";
 
 export const metadata: Metadata = {
-  title: "Reservations — Ventra Food",
+  title: "Reservations · Ventra Food",
   description: "Restaurant reservations and guest list",
 };
 

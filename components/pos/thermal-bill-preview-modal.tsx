@@ -57,7 +57,7 @@ export function ThermalBillPreviewModal({
   businessName = "RESTROBIT",
   tagline = "Kitchen · Bar · Grill",
   orderNumber,
-  tableLabel = "Table —",
+  tableLabel = "No table",
   lines,
   summary,
 }: ThermalBillPreviewModalProps) {
@@ -316,7 +316,7 @@ export function ThermalBillPreviewModal({
             {dashedRule()}
 
             <p className="text-center text-[10px] font-semibold text-black/60">
-              Thank you — visit again
+              Thank you. Please come again
             </p>
             <p className="mt-0.5 text-center text-[9px] text-black/40">
               Powered by Ventra Food POS

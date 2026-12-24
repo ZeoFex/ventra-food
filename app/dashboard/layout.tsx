@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Dashboard — Ventra Food",
+  title: "Dashboard · Ventra Food",
   description: "Restaurant overview and operations",
 };
 

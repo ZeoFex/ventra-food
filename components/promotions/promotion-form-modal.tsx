@@ -376,7 +376,7 @@ export function PromotionFormModal({
               onChange={(e) => setActive(e.target.checked)}
               className="h-4 w-4 rounded border-[var(--pos-border)] text-[var(--pos-primary)]"
             />
-            <span className="text-sm font-medium text-[#374151]">Active — usable at POS</span>
+            <span className="text-sm font-medium text-[#374151]">Active (staff can use it on the POS)</span>
           </label>
         </div>
 

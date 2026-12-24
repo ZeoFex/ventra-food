@@ -106,8 +106,7 @@ export function OpenShiftModal({
               autoFocus
             />
             <p className="mt-1.5 text-xs text-[#6b7280]">
-              Count the cash in the drawer before any sales. This is your
-              starting baseline.
+              Count the cash in the drawer before any sales.
             </p>
           </label>
           <label className="block">

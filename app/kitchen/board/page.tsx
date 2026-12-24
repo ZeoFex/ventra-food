@@ -232,16 +232,18 @@ export default function KitchenBoardPage() {
 
       <div className="mx-auto max-w-3xl space-y-4 px-4 pt-6 sm:px-6">
         <p className="text-sm text-slate-400">
-          Flow: <span className="text-slate-300">New → Preparing → Ready →</span>{" "}
-          completed. New tickets play a ring tone (once per ticket).
+          Tickets move from <span className="text-slate-300">New</span> to{" "}
+          <span className="text-slate-300">Preparing</span> to{" "}
+          <span className="text-slate-300">Ready</span>, then to completed. Each
+          new ticket rings once.
           {isKitchenRelayClientConfigured() ? (
             <span className="mt-1 block text-emerald-400/90">
-              Live sync on — orders from POS in other browsers appear here.
+              Live sync is on. Orders from POS screens on other devices show up here.
             </span>
           ) : (
             <span className="mt-1 block text-amber-400/80">
-              Same-browser only — set KV_REST_* and NEXT_PUBLIC_QR_ORDER_RELAY_TOKEN
-              for cross-device KLD.
+              Live sync is off, so this board only shows tickets sent from this
+              browser.
             </span>
           )}
         </p>
@@ -256,7 +258,7 @@ export default function KitchenBoardPage() {
           <>
             {active.length === 0 ? (
               <p className="text-center text-sm text-slate-500">
-                No active tickets — all caught up.
+                No open tickets.
               </p>
             ) : (
               <ul className="space-y-4">

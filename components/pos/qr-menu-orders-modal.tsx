@@ -123,7 +123,7 @@ export function QrMenuOrdersModal({
         ),
       );
       onAcceptToPos?.({ ...order, status: "accepted" });
-      setToast(`Accepted ${order.code} — merged into POS cart.`);
+      setToast(`Accepted ${order.code} and added it to the POS cart.`);
       setTab("accepted");
     },
     [onAcceptToPos],
@@ -185,7 +185,7 @@ export function QrMenuOrdersModal({
                   QR menu orders
                 </h2>
                 <p className="mt-0.5 text-xs text-[#6b7280]">
-                  From guest phones · fills POS when the cart is free ·{" "}
+                  From guests&apos; phones. An order goes into the POS when the cart is empty ·{" "}
                   <span className="font-semibold text-[#1a2233]">
                     {pendingCount} new
                   </span>
@@ -310,7 +310,7 @@ export function QrMenuOrdersModal({
                       </div>
                     ) : (
                       <p className="mt-3 rounded-lg bg-emerald-50/80 px-2 py-2 text-center text-[11px] font-semibold text-emerald-800">
-                        Accepted — in POS or completed.
+                        Accepted. It is in the POS cart or already paid.
                       </p>
                     )}
                   </li>
@@ -324,8 +324,8 @@ export function QrMenuOrdersModal({
             style={{ borderColor: BORDER }}
           >
             <p className="mb-3 text-center text-[11px] text-[#9ca3af]">
-              Demo uses shared browser storage. Production: server webhook +
-              staff devices.
+              Without live sync, these orders are only shared between tabs in this
+              browser.
             </p>
             <button
               type="button"

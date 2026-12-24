@@ -342,7 +342,7 @@ export function FinanceOverview() {
                         ) : row.category ? (
                           expenseCategoryLabel(row.category)
                         ) : (
-                          "—"
+                          "Not set"
                         )}
                         {row.staffName ? (
                           <p className="mt-0.5 text-[11px]">{row.staffName}</p>
@@ -383,7 +383,7 @@ export function FinanceOverview() {
 
       <p className="text-center text-xs text-[#9ca3af]">
         POS sales post when you complete <strong className="font-semibold text-[#6b7280]">Bill &amp; Payment</strong>.
-        Stored in this browser until your accounting API is connected.
+        For now these records are saved in this browser only.
       </p>
     </div>
   );

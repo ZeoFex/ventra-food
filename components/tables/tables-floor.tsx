@@ -231,7 +231,7 @@ export function TablesFloor() {
 
                     {t.status === "cleaning" && (
                       <p className="relative mt-3 text-xs text-[#64748b]">
-                        Crew finishing turn — hold new seats.
+                        Being cleared. Don&apos;t seat new guests yet.
                       </p>
                     )}
                   </div>

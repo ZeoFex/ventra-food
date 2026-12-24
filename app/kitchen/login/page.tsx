@@ -38,7 +38,7 @@ export default function KitchenLoginPage() {
           Log in to kitchen board
         </h1>
         <p className="mt-1 text-center text-xs text-slate-400">
-          Demo: any phone + PIN submits — wire OTP or SSO later.
+          Demo sign-in: any phone number and PIN will work for now.
         </p>
 
         <label className="mt-6 block text-xs font-medium text-slate-400">

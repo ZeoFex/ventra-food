@@ -4,7 +4,7 @@ import { TablesHeader } from "@/components/layouts/tables-header";
 import { TablesFloor } from "@/components/tables/tables-floor";
 
 export const metadata: Metadata = {
-  title: "Tables — Ventra Food",
+  title: "Tables · Ventra Food",
   description: "Restaurant floor and table status",
 };
 

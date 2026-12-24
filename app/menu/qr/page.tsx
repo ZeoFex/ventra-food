@@ -3,7 +3,7 @@ import { MenuQrSetup } from "@/components/menu-qr/menu-qr-setup";
 import { AppSidebar } from "@/components/pos/app-sidebar";
 
 export const metadata: Metadata = {
-  title: "QR menu setup — Ventra Food",
+  title: "QR menu setup · Ventra Food",
   description: "Generate QR codes for guest table ordering",
 };
 

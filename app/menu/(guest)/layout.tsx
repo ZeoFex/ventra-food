@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
   title: "Order · RestroBit",
-  description: "Order food from your table — RestroBit QR menu",
+  description: "Order food from your table with the RestroBit QR menu",
   referrer: "no-referrer",
 };
 

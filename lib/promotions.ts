@@ -165,7 +165,7 @@ export const DEFAULT_PROMOTIONS: Promotion[] = [
     id: "promo-seed-lunch",
     code: "LUNCH15",
     name: "Lunch special",
-    description: "15% off weekday lunch (demo — no date window).",
+    description: "15% off weekday lunch (demo, no start or end date).",
     kind: "percentage",
     value: 15,
     active: true,

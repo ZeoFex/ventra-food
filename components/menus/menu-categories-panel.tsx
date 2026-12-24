@@ -69,8 +69,7 @@ export function MenuCategoriesPanel() {
           Menu sections & submenus
         </h2>
         <p className="mt-1 text-xs text-[var(--pos-muted)]">
-          Top-level sections appear on the POS and guest menu. Add submenus to
-          organize dishes within a section.
+          Main sections show on the POS and the guest menu. Add submenus to group dishes inside a section.
         </p>
       </div>
 

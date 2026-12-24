@@ -247,7 +247,7 @@ export function PaymentsActivity() {
                     {formatCedi(row.amount)}
                   </td>
                   <td className="px-4 py-3.5 text-right text-[#6b7280] tabular-nums sm:px-5">
-                    —
+                    None
                   </td>
                   <td className="px-4 py-3.5 sm:px-5">
                     <span
@@ -257,7 +257,7 @@ export function PaymentsActivity() {
                     </span>
                   </td>
                   <td className="px-4 py-3.5 text-[#6b7280] sm:px-5">
-                    {row.staff ?? "—"}
+                    {row.staff ?? "Not recorded"}
                   </td>
                 </tr>
               ))}
@@ -275,8 +275,7 @@ export function PaymentsActivity() {
       ) : null}
 
       <p className="text-center text-xs text-[#9ca3af]">
-        Same data as Finances — settled POS sales only. API sync when you wire the
-        backend.
+        This uses the same figures as Finances and only counts paid POS sales.
       </p>
     </div>
   );

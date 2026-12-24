@@ -10,8 +10,8 @@ export function RestaurantNotFound({ slug }: { slug: string }) {
         No menu for &ldquo;{slug}&rdquo;
       </h1>
       <p className="mt-3 max-w-sm text-sm text-[#6b7280]">
-        Use the order link your restaurant shared with you (e.g. from WhatsApp or
-        a QR code). If you run a venue, set up your storefront in Ventra Food
+        Use the order link the restaurant gave you, for example on WhatsApp or a
+        QR code. If you run a restaurant, you can set up your page in Ventra Food
         settings.
       </p>
       <Link

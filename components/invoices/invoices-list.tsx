@@ -273,7 +273,7 @@ export function InvoicesList() {
                           {formatCedi(row.paid)}
                         </span>
                       ) : (
-                        <span className="text-[#9ca3af]">—</span>
+                        <span className="text-[#9ca3af]">Nothing paid</span>
                       )}
                       {showBalance && balance > 0.004 && (
                         <span className="mt-0.5 block text-[11px] text-rose-600">
@@ -310,7 +310,7 @@ export function InvoicesList() {
       </div>
 
       <p className="text-center text-xs text-[#9ca3af]">
-        Demo billing register — connect accounting or your ventrapos API when
+        These are sample invoices. Real invoices are not saved yet.
         ready.
       </p>
     </div>

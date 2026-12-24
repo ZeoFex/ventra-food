@@ -277,7 +277,7 @@ export function CustomersDirectory() {
       </div>
 
       <p className="text-center text-xs text-[#9ca3af]">
-        Demo directory — connect your CRM or loyalty API when ready.
+        These are sample customers. Real customer records are not saved yet.
       </p>
     </div>
   );
