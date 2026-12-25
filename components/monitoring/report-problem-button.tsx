@@ -4,7 +4,9 @@ import { LifeBuoy, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { gooeyToast } from "goey-toast";
-import { readActiveRestaurantSlug } from "@/lib/active-restaurant";
+import { readActiveRestaurant } from "@/lib/active-restaurant";
+import { readActivePosStaffId } from "@/lib/pos-active-staff";
+import { DEFAULT_STAFF_MEMBERS, loadStaffFromStorage, staffRoleLabel } from "@/lib/staff";
 
 const TOPICS = [
   { value: "orders", label: "Orders, kitchen or tables" },
@@ -21,6 +23,14 @@ const toBase64 = (f: File) =>
     r.readAsDataURL(f);
   });
 
+/** The staff member signed in on the POS on this device, if any. */
+function activeStaff(): { name: string; role: string } | null {
+  const id = readActivePosStaffId();
+  if (!id) return null;
+  const m = (loadStaffFromStorage() ?? DEFAULT_STAFF_MEMBERS).find((s) => s.id === id);
+  return m ? { name: m.name, role: staffRoleLabel(m.roleId) } : null;
+}
+
 /** Guest pages (QR menu, online ordering) don't show the staff button. */
 const GUEST = /^\/(menu|order)(\/|$)/;
 
@@ -32,7 +42,18 @@ export function ReportProblemButton() {
   const [note, setNote] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
+  const [restaurantName, setRestaurantName] = useState("");
+  const [staff, setStaff] = useState<{ name: string; role: string } | null>(null);
+  const [name, setName] = useState("");
   if (GUEST.test(pathname)) return null;
+
+  function openForm() {
+    const s = activeStaff();
+    setStaff(s);
+    setName(s?.name ?? "");
+    setRestaurantName(readActiveRestaurant().name);
+    setOpen(true);
+  }
 
   async function submit() {
     if (note.trim().length < 5) return void gooeyToast.error("Tell us a little about what happened.");
@@ -43,7 +64,17 @@ export function ReportProblemButton() {
       const res = await fetch("/api/zf-report", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: "REPORT", topic, note, url: location.pathname, restaurant: readActiveRestaurantSlug(), screenshot }),
+        body: JSON.stringify({
+          kind: "REPORT",
+          topic,
+          note,
+          url: location.pathname,
+          restaurant: readActiveRestaurant().slug,
+          reporterName: name.trim() || undefined,
+          // The role is only known for the staff member on the POS shift.
+          reporterRole: staff && name.trim() === staff.name ? staff.role : undefined,
+          screenshot,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Could not send");
@@ -62,7 +93,7 @@ export function ReportProblemButton() {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={openForm}
         className="fixed bottom-4 left-4 z-40 inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white/95 px-3 py-2 text-xs font-medium text-neutral-800 shadow-md backdrop-blur hover:bg-neutral-50"
       >
         <LifeBuoy className="size-4 text-[var(--pos-primary)]" /> Report a problem
@@ -74,12 +105,17 @@ export function ReportProblemButton() {
               <div>
                 <h2 id="zf-report-title" className="text-lg font-semibold">Report a problem</h2>
                 <p className="text-sm text-neutral-500">Tell us what went wrong. The Ventra Food team gets it straight away.</p>
+                {restaurantName && <p className="mt-1 text-xs text-neutral-500">Sent from {restaurantName}</p>}
               </div>
               <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="rounded-full p-1 hover:bg-neutral-100">
                 <X className="size-4" />
               </button>
             </div>
             <div className="space-y-3">
+              <label className="block text-sm font-medium">
+                Your name
+                <input className="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm" maxLength={120} value={name} onChange={(e) => setName(e.target.value)} placeholder="So we know who to ask" />
+              </label>
               <label className="block text-sm font-medium">
                 What is it about?
                 <select className="mt-1 w-full rounded-md border border-neutral-200 bg-white px-3 py-2 text-sm" value={topic} onChange={(e) => setTopic(e.target.value)}>

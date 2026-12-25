@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { allowReport, reportIncident } from "@/server/monitoring/zeofex-monitor";
+import { getRestaurantBySlug } from "@/lib/restaurants";
+import { getDb } from "@/server/db";
+import { findBusinessBySlug } from "@/server/food/businesses";
 
 const TOPICS: Record<string, { label: string; payment: boolean }> = {
   orders: { label: "Orders, kitchen or tables", payment: false },
@@ -25,10 +28,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Bad request" }, { status: 400 });
   }
 
-  // Staff sign-in is not built yet, so the restaurant comes from the page (shown as "said by the browser").
-  const restaurant = str(b.restaurant, 120);
-  const customerRef = restaurant ? `browser:${restaurant}` : undefined;
-  const customerName = restaurant;
+  // Staff sign-in is not built yet, so the restaurant and the person come from the POS page.
+  const { customerRef, customerName } = await restaurantFor(str(b.restaurant, 120));
 
   if (b.kind === "REPORT") {
     const topic = TOPICS[String(b.topic)] ?? TOPICS.other!;
@@ -45,6 +46,8 @@ export async function POST(req: NextRequest) {
       category: topic.payment ? "PAYMENT" : "GENERAL",
       customerRef,
       customerName,
+      reporterName: str(b.reporterName, 120)?.trim() || undefined,
+      reporterRole: str(b.reporterRole, 60)?.trim() || undefined,
       userNote: note,
       data: { topic: String(b.topic ?? "other"), userAgent: req.headers.get("user-agent")?.slice(0, 200) },
       screenshot,
@@ -65,4 +68,21 @@ export async function POST(req: NextRequest) {
     data: { userAgent: req.headers.get("user-agent")?.slice(0, 200) },
   });
   return NextResponse.json({ ok: true });
+}
+
+/** The restaurant's real name for the Workspace: from the database when there is one, else the built-in list. */
+async function restaurantFor(slug: string | undefined): Promise<{ customerRef?: string; customerName?: string }> {
+  const s = slug?.trim().toLowerCase();
+  if (!s) return {};
+  let name = getRestaurantBySlug(s)?.name;
+  const db = getDb();
+  if (db) {
+    try {
+      name = (await findBusinessBySlug(db, s))?.name ?? name;
+    } catch {
+      /* the report still goes out with the built-in name */
+    }
+  }
+  if (!name) return {};
+  return { customerRef: `restaurant:${s}`, customerName: name };
 }
